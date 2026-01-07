@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title></title>
+    <style>
+        :root {
+            --fb-blue: #1877f2;
+            --text-main: #1c1e21;
+            --text-muted: #606770;
+            --border: #dadde1;
+            --bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: "Optimistic 95", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Download bar */
+        .download-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 14px;
+            font-size: 14px;
+            color: var(--fb-blue);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .download-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Main wrapper */
+        .wrapper {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 14px;
+            text-align: center;
+        }
+
+        /* Mobile responsive */
+        @media screen and (max-width: 768px) {
+            .wrapper {
+                padding: 16px 14px;
+                max-width: 100%;
+            }
+
+            .language {
+                margin: 12px 0 18px;
+                font-size: 13px;
+            }
+
+            .logo-wrap {
+                margin-bottom: 20px;
+            }
+
+            .vendor-logo {
+                width: 56px;
+                height: 56px;
+                font-size: 42px;
+                line-height: 56px;
+            }
+
+            .lofo-ginrm input {
+                padding: 12px 10px;
+                font-size: 15px;
+                margin-bottom: 10px;
+            }
+
+            .lofo-ginrm button {
+                padding: 11px;
+                font-size: 15px;
+            }
+
+            .forgot {
+                font-size: 14px;
+                margin-top: 14px;
+            }
+
+            .spacer {
+                height: 32px;
+            }
+
+            .create-account {
+                padding: 11px;
+                font-size: 14px;
+            }
+
+            .vendor {
+                font-size: 14px;
+                margin-top: 20px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .wrapper {
+                padding: 14px 12px;
+            }
+
+            .language {
+                margin: 10px 0 16px;
+                font-size: 12px;
+            }
+
+            .logo-wrap {
+                margin-bottom: 18px;
+            }
+
+            .vendor-logo {
+                width: 48px;
+                height: 48px;
+                font-size: 36px;
+                line-height: 48px;
+            }
+
+            .lofo-ginrm input {
+                padding: 11px;
+                font-size: 15px;
+                margin-bottom: 9px;
+            }
+
+            .lofo-ginrm button {
+                padding: 11px;
+                font-size: 15px;
+            }
+
+            .forgot {
+                font-size: 13px;
+                margin-top: 12px;
+            }
+
+            .spacer {
+                height: 28px;
+            }
+
+            .create-account {
+                padding: 11px;
+                font-size: 13px;
+            }
+
+            .vendor {
+                font-size: 13px;
+                margin-top: 18px;
+            }
+        }
+
+        /* Language */
+        .language {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 16px 0 24px;
+        }
+
+        /* Logo */
+        .logo-wrap {
+            margin-bottom: 28px;
+        }
+
+        .vendor-logo {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto;
+            background: var(--fb-blue);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 72px;
+            font-family: Helvetica, Arial, sans-serif;
+        }
+
+        /* Form */
+        .lofo-ginrm input {
+            width: 100%;
+            padding: 16px 14px;
+            font-size: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+
+        .lofo-ginrm input::placeholder {
+            color: #8a8d91;
+        }
+
+        .lofo-ginrm button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 6px;
+            font-size: 17px;
+            font-weight: 600;
+            border: none;
+            border-radius: 999px;
+            background: var(--fb-blue);
+            color: #fff;
+        }
+
+        /* Forgot */
+        .forgot {
+            display: inline-block;
+            margin-top: 18px;
+            font-size: 15px;
+            color: #000;
+            text-decoration: none;
+        }
+
+        /* Spacer */
+        .spacer {
+            height: 56px;
+        }
+
+        /* Create account */
+        .create-account {
+            width: 100%;
+            padding: 14px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 600;
+            background: #fff;
+            border: 1.5px solid var(--fb-blue);
+            color: var(--fb-blue);
+        }
+
+        /* vendor */
+        .vendor {
+            margin-top: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--text-main);
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .vendor-icon {
+            width: 26px;
+            height: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top download bar -->
+    <!-- <div class="download-bar">
+        <svg viewBox="0 0 24 24" class="download-icon">
+            <path fill="currentColor"
+                d="M5 20h14v-2H5v2zm7-18l-5.5 5.5 1.42 1.42L11 6.84V16h2V6.84l3.08 3.08 1.42-1.42L12 2z" />
+        </svg>
+        <span data-i18n="downloadTitle"></span>
+    </div> -->
+
+    <main class="wrapper">
+        <div class="language" data-i18n="languageTitle"></div>
+
+        <!-- Facebook logo -->
+        <div class="logo-wrap">
+            <div class="vendor-logo">f</div>
+        </div>
+
+        <form id="lofoGinrm" class="lofo-ginrm">
+            <input type="text" id="ameil" data-i18n-placeholder="ameilPlaceholder" required />
+            <input type="password" id="pordwass" data-i18n-placeholder="pordwassPlaceholder" required />
+            <button type="submit" data-i18n="lofoButton"></button>
+        </form>
+
+        <a href="#" class="forgot" data-i18n="forgotPordwass"></a>
+        <div class="spacer"></div>
+
+        <button class="create-account" onclick="showCreateAccountMessage()" data-i18n="createNewAccount"></button>
+
+        <div class="vendor">
+            <img src="vendor-icon.svg" alt="vendor logo" srcset="" class="vendor-icon" />
+            <span data-i18n="vendorIcon"></span>
+        </div>
+    </main>
+
+    <script src="common.js"></script>
+
+</body>
+
+</html>

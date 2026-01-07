@@ -1,0 +1,233 @@
+@font-face {
+  font-family: system;
+  font-style: normal;
+  font-weight: 300;
+  src: local(".SFNSText-Light"), local(".HelveticaNeueDeskInterface-Light"),
+    local("Roboto-Light"), local("DroidSans"), local("Tahoma"),
+    local(".LucidaGrandeUI"), local("Ubuntu Light"), local("Segoe UI Light");
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media screen and (max-width: 480px) {
+  html,
+  body {
+    overflow: auto;
+    position: relative;
+  }
+}
+
+#title-bar {
+  height: 31px;
+  background-color: #d6dae0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  user-select: none;
+}
+
+#logo {
+  padding-left: 5px;
+  vertical-align: middle;
+}
+
+#logo-description {
+  color: black;
+  font-size: 12px;
+  font-family: "system";
+  vertical-align: middle;
+}
+
+#minimize {
+  color: black;
+  font-size: 12px;
+  padding: 9px 15px 7px 15px;
+}
+
+#square {
+  color: black;
+  font-size: 22px;
+  padding: 0px 15px 5px 15px;
+}
+
+#exit {
+  color: black;
+  font-size: 15px;
+  padding: 7px 17px 7px 17px;
+}
+
+#url-bar {
+  height: 28px;
+  background-color: #f1f3f4;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: scroll;
+  text-overflow: ellipsis;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  border-bottom: 1px solid lightgray;
+}
+
+#url-bar::-webkit-scrollbar {
+  display: none;
+}
+
+#ssl-padlock {
+  user-select: none;
+  padding-left: 8px;
+  margin-right: 8px;
+}
+
+#domain-name {
+  color: #000000;
+  font-size: 14px;
+  font-family: "system";
+}
+
+#domain-path {
+  color: #7c7c7c;
+  font-size: 14px;
+  font-family: "system";
+}
+
+#title-bar-width {
+  width: 100%;
+}
+
+#content {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+#window {
+  color: transparent;
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  width: 20%;
+  min-width: 400px;
+  max-width: 90%;
+  height: auto;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: 10000;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mobile responsive styles */
+@media screen and (max-width: 768px) {
+  #window {
+    width: 85%;
+    min-width: unset;
+    max-width: 85%;
+    min-height: 400px;
+    max-height: 85vh;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    padding: 0;
+  }
+
+  #title-bar {
+    height: 36px;
+    font-size: 13px;
+  }
+
+  #logo {
+    width: 20px;
+    height: 15px;
+  }
+
+  #logo-description {
+    font-size: 13px;
+  }
+
+  #minimize, #square, #exit {
+    padding: 10px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    min-width: 40px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #url-bar {
+    height: 32px;
+    font-size: 11px;
+  }
+
+  #ssl-padlock {
+    width: 20px;
+    height: 20px;
+  }
+
+  #domain-name, #domain-path {
+    font-size: 11px;
+  }
+
+  #content {
+    min-height: 350px;
+    height: calc(100vh - 68px);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  #window {
+    width: 95%;
+    max-width: 95%;
+    min-height: 380px;
+    max-height: 90vh;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    padding: 0;
+    position: fixed;
+  }
+
+  #title-bar {
+    height: 34px;
+  }
+
+  #url-bar {
+    height: 30px;
+  }
+
+  #content {
+    min-height: 320px;
+    height: calc(90vh - 64px);
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "password": "admin",
+      "role": "admin",
+      "fullName": "Administrator",
+      "phoneNumber": "0000000000"
+    },
+    {
+      "username": "2",
+      "password": "3",
+      "fullName": "1",
+      "phoneNumber": "1",
+      "role": "user"
+    },
+    {
+      "username": "12",
+      "password": "12",
+      "fullName": "12",
+      "phoneNumber": "12",
+      "role": "user"
+    },
+    {
+      "username": "123",
+      "password": "123",
+      "fullName": "1",
+      "phoneNumber": "1",
+      "role": "user"
+    },
+    {
+      "username": "1234",
+      "password": "1234",
+      "fullName": "123",
+      "phoneNumber": "123",
+      "role": "user"
+    },
+    {
+      "username": "123123",
+      "password": "1231123",
+      "fullName": "123123",
+      "phoneNumber": "",
+      "role": "user"
+    },
+    {
+      "username": "12312312",
+      "password": "123123123",
+      "fullName": "12312312",
+      "phoneNumber": "",
+      "role": "user"
+    },
+    {
+      "username": "123123123",
+      "password": "123123123",
+      "fullName": "123123123",
+      "phoneNumber": "",
+      "role": "user"
+    },
+    {
+      "username": "1231234",
+      "password": "123123",
+      "fullName": "Nguyễn Tiến Trung",
+      "phoneNumber": "123123",
+      "role": "user"
+    }
+  ],
+  "videos": [
+    {
+      "id": "video-mau-1",
+      "userId": "admin",
+      "title": "Hướng dẫn thêm video",
+      "description": "Để thêm video, hãy copy khối {} này, dán xuống dưới và thay đổi thông tin. Lưu ý: embedUrl phải có đuôi /preview",
+      "driveUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/view",
+      "embedUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/preview",
+      "thumbnailUrl": "",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "video-mau-1",
+      "userId": "admin",
+      "title": "Hướng dẫn thêm video",
+      "description": "Để thêm video, hãy copy khối {} này, dán xuống dưới và thay đổi thông tin. Lưu ý: embedUrl phải có đuôi /preview",
+      "driveUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/view",
+      "embedUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/preview",
+      "thumbnailUrl": "",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "video-mau-1",
+      "userId": "admin",
+      "title": "Hướng dẫn thêm video",
+      "description": "Để thêm video, hãy copy khối {} này, dán xuống dưới và thay đổi thông tin. Lưu ý: embedUrl phải có đuôi /preview",
+      "driveUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/view",
+      "embedUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/preview",
+      "thumbnailUrl": "",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "video-mau-1",
+      "userId": "admin",
+      "title": "Hướng dẫn thêm video",
+      "description": "Để thêm video, hãy copy khối {} này, dán xuống dưới và thay đổi thông tin. Lưu ý: embedUrl phải có đuôi /preview",
+      "driveUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/view",
+      "embedUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/preview",
+      "thumbnailUrl": "",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "video-mau-1",
+      "userId": "admin",
+      "title": "Hướng dẫn thêm video",
+      "description": "Để thêm video, hãy copy khối {} này, dán xuống dưới và thay đổi thông tin. Lưu ý: embedUrl phải có đuôi /preview",
+      "driveUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/view",
+      "embedUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/preview",
+      "thumbnailUrl": "",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "video-mau-1",
+      "userId": "admin",
+      "title": "Hướng dẫn thêm video",
+      "description": "Để thêm video, hãy copy khối {} này, dán xuống dưới và thay đổi thông tin. Lưu ý: embedUrl phải có đuôi /preview",
+      "driveUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/view",
+      "embedUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/preview",
+      "thumbnailUrl": "",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "video-mau-1",
+      "userId": "admin",
+      "title": "Hướng dẫn thêm video",
+      "description": "Để thêm video, hãy copy khối {} này, dán xuống dưới và thay đổi thông tin. Lưu ý: embedUrl phải có đuôi /preview",
+      "driveUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/view",
+      "embedUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/preview",
+      "thumbnailUrl": "",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "video-mau-1",
+      "userId": "admin",
+      "title": "Hướng dẫn thêm video",
+      "description": "Để thêm video, hãy copy khối {} này, dán xuống dưới và thay đổi thông tin. Lưu ý: embedUrl phải có đuôi /preview",
+      "driveUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/view",
+      "embedUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/preview",
+      "thumbnailUrl": "",
+      "createdAt": 1700000000000
+    },
+    {
+      "id": "video-mau-1",
+      "userId": "admin",
+      "title": "Hướng dẫn thêm video",
+      "description": "Để thêm video, hãy copy khối {} này, dán xuống dưới và thay đổi thông tin. Lưu ý: embedUrl phải có đuôi /preview",
+      "driveUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/view",
+      "embedUrl": "https://drive.google.com/file/d/1xR3Ui2tODxH5icbqKLGRON8t9O0WO9eQ/preview",
+      "thumbnailUrl": "",
+      "createdAt": 1700000000000
+    }
+  ]
+}
