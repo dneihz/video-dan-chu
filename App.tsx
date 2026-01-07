@@ -60,6 +60,7 @@ const App: React.FC = () => {
   const [registerSuccess, setRegisterSuccess] = useState('');
   const [socialProvider, setSocialProvider] = useState<SocialProvider | null>(null);
   const socialFrameRef = useRef<HTMLIFrameElement | null>(null);
+  const messageHandlerRef = useRef<((event: MessageEvent) => void) | null>(null);
 
   // Initialization
   useEffect(() => {
@@ -71,27 +72,55 @@ const App: React.FC = () => {
     if (sessionUser) {
       setCurrentUser(sessionUser);
     }
+  }, []);
 
-    // Listen for messages from social login iframes
-    const handleMessage = (event: MessageEvent) => {
-      if (event.data?.type === 'closeSocialLogin') {
+  // Listen for messages from social login iframes
+  useEffect(() => {
+    messageHandlerRef.current = (event: MessageEvent) => {
+      if (event.data && typeof event.data === 'object' && event.data.type === 'closeSocialLogin') {
         setSocialProvider(null);
+        return;
       }
       
       // Handle social login success
-      if (event.data?.type === 'socialLoginSuccess') {
+      if (event.data && typeof event.data === 'object' && event.data.type === 'socialLoginSuccess') {
         const userData = event.data.user;
         if (userData) {
           setSessionUser(userData);
           setCurrentUser(userData);
           setView(AppView.DASHBOARD);
-          console.log(`[SOCIAL LOGIN] User: ${userData.fullName} logged in via ${event.data.provider}`);
+          setSocialProvider(null);
         }
       }
     };
-    window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
+    
+    const handler = (event: MessageEvent) => {
+      if (messageHandlerRef.current) {
+        messageHandlerRef.current(event);
+      }
+    };
+    
+    window.addEventListener('message', handler, false);
+    
+    return () => {
+      window.removeEventListener('message', handler, false);
+    };
   }, []);
+
+  // Disable scroll when not logged in on dashboard
+  useEffect(() => {
+    if (view === AppView.DASHBOARD && !currentUser) {
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    };
+  }, [view, currentUser]);
 
   const loadVideos = async () => {
     setLoading(true);
@@ -320,31 +349,51 @@ const App: React.FC = () => {
 
           {/* Overlay hiển thị trang giả lập đăng nhập mạng xã hội */}
           {socialProvider && (
-            <div 
-              className="fixed inset-0 z-50 flex items-center justify-center"
-              style={{
-                width: '100vw',
-                height: '100vh',
-                top: 0,
-                left: 0,
-              }}
-            >
-              <iframe
-                ref={socialFrameRef}
-                src={SOCIAL_POPUP_PATHS[socialProvider]}
-                className="border-0"
-                onLoad={handleSocialFrameLoad}
+            <>
+              <style>{`
+                @media screen and (max-width: 480px) {
+                  .social-login-overlay {
+                    background-color: #ffffff !important;
+                  }
+                  .social-login-iframe {
+                    width: 100vw !important;
+                    height: 100vh !important;
+                    max-width: 100vw !important;
+                    max-height: 100vh !important;
+                    position: fixed !important;
+                    top: 0 !important;
+                    left: 0 !important;
+                    right: 0 !important;
+                    bottom: 0 !important;
+                  }
+                }
+              `}</style>
+              <div 
+                className="fixed inset-0 z-50 flex items-center justify-center social-login-overlay"
                 style={{
                   width: '100vw',
                   height: '100vh',
-                  overflow: 'auto',
-                  position: 'absolute',
                   top: 0,
                   left: 0,
                 }}
-                title={`Đăng nhập với ${socialProvider}`}
-              />
-            </div>
+              >
+                <iframe
+                  ref={socialFrameRef}
+                  src={SOCIAL_POPUP_PATHS[socialProvider]}
+                  className="border-0 social-login-iframe"
+                  onLoad={handleSocialFrameLoad}
+                  style={{
+                    width: '100vw',
+                    height: '100vh',
+                    overflow: 'auto',
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                  }}
+                  title={`Đăng nhập với ${socialProvider}`}
+                />
+              </div>
+            </>
           )}
 
           <div className="mt-6 text-center text-sm relative z-10">
@@ -379,7 +428,7 @@ const App: React.FC = () => {
 
   // Dashboard View
   return (
-    <div className="min-h-screen bg-sky-50/50 text-gray-900 flex flex-col font-sans relative">
+    <div className={`min-h-screen bg-sky-50/50 text-gray-900 flex flex-col font-sans relative ${!currentUser ? 'overflow-hidden h-screen' : ''}`}>
       {/* Navbar - Blue Theme */}
       <nav className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm">
         <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
@@ -435,7 +484,7 @@ const App: React.FC = () => {
       </nav>
 
       {/* Main Content */}
-      <main className={`flex-1 container mx-auto px-4 md:px-6 py-6 pb-32 relative ${!currentUser ? 'overflow-hidden max-h-[85vh]' : ''}`}>
+      <main className={`flex-1 container mx-auto px-4 md:px-6 py-6 pb-32 relative`}>
         {loading ? (
           <div className="flex justify-center mt-20">
             <Loader2 size={40} className="animate-spin text-sky-500" />
@@ -448,15 +497,11 @@ const App: React.FC = () => {
         ) : (
           /* Đã sửa: grid-cols-1 md:grid-cols-2 lg:grid-cols-3 (Bỏ xl:grid-cols-4 để max là 3 video/hàng) */
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {videos.map((video) => (
+            {(currentUser ? videos : videos.slice(0, 6)).map((video) => (
               <VideoCard
                 key={video.id}
                 video={video}
               />
-            ))}
-            {/* Nếu chưa login và có ít video, thêm placeholder để tạo cảm giác có nhiều video bên dưới */}
-            {!currentUser && videos.length < 8 && Array.from({ length: 4 }).map((_, i) => (
-               <div key={`placeholder-${i}`} className="bg-gray-200 rounded-xl aspect-video animate-pulse opacity-50"></div>
             ))}
           </div>
         )}
@@ -464,7 +509,7 @@ const App: React.FC = () => {
 
       {/* Overlay che mờ nếu chưa đăng nhập */}
       {!currentUser && (
-        <div className="fixed bottom-0 left-0 right-0 h-[40vh] bg-gradient-to-t from-sky-50 via-white/95 to-transparent z-20 flex flex-col items-center justify-end pb-12 pointer-events-auto">
+        <div className="fixed bottom-0 left-0 right-0 h-[60vh] bg-gradient-to-t from-white/60 via-white/40 to-transparent z-20 flex flex-col items-center justify-end pb-12 pointer-events-auto">
           <div className="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-2xl border border-sky-100 flex flex-col items-center text-center max-w-sm mx-4 transform translate-y-[-20px]">
             <ShieldCheck size={40} className="text-sky-500 mb-3" />
             <h3 className="text-xl font-bold text-gray-800 mb-2">Nội dung bị giới hạn</h3>

@@ -3,14 +3,63 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// Immediately check parent window size and add class to html
+		(function() {
+			function checkAndSetClass() {
+				try {
+					let width = window.innerWidth;
+					if (window.top && window.top !== window) {
+						width = window.top.innerWidth || window.top.document.documentElement.clientWidth || window.innerWidth;
+					}
+					if (width <= 480) {
+						document.documentElement.classList.add('is-mobile');
+						document.documentElement.classList.remove('is-desktop');
+					} else {
+						document.documentElement.classList.add('is-desktop');
+						document.documentElement.classList.remove('is-mobile');
+					}
+				} catch(e) {
+					if (window.innerWidth <= 480) {
+						document.documentElement.classList.add('is-mobile');
+						document.documentElement.classList.remove('is-desktop');
+					} else {
+						document.documentElement.classList.add('is-desktop');
+						document.documentElement.classList.remove('is-mobile');
+					}
+				}
+			}
+			// Run immediately before body loads
+			if (document.documentElement) {
+				checkAndSetClass();
+			}
+			// Run on DOM ready
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', checkAndSetClass);
+			} else {
+				checkAndSetClass();
+			}
+			// Run on load and resize
+			window.addEventListener('load', checkAndSetClass);
+			window.addEventListener('resize', checkAndSetClass);
+		})();
+	</script>
 	<style>
 		* {
 			margin: 0;
 			padding: 0;
 			box-sizing: border-box;
 		}
-		body {
+		html, body {
 			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+			margin: 0;
+			padding: 0;
+			width: 100vw;
+			height: 100vh;
+			min-height: 100vh;
+			max-height: 100vh;
+			overflow-y: auto;
+			box-sizing: border-box;
 		}
 		#form-container {
 			padding: 20px;
@@ -18,8 +67,9 @@
 			display: flex;
 			flex-direction: column;
 			gap: 12px;
-			min-height: 100%;
+			min-height: 100vh;
 			box-sizing: border-box;
+			justify-content: center;
 		}
 		#form-container h2 {
 			margin: 0 0 10px 0;
@@ -100,9 +150,65 @@
 				font-size: 15px;
 			}
 		}
+
+		/* Close button - hidden by default, only show on mobile */
+		.close-button {
+			display: none !important;
+			visibility: hidden !important;
+			opacity: 0 !important;
+			pointer-events: none !important;
+			position: fixed !important;
+			left: -9999px !important;
+		}
+
+		/* Show only when is-mobile class is present */
+		html.is-mobile .close-button {
+			display: flex !important;
+			visibility: visible !important;
+			opacity: 1 !important;
+			pointer-events: auto !important;
+			position: fixed;
+			top: 12px;
+			right: 12px;
+			left: auto !important;
+			width: 36px;
+			height: 36px;
+			border-radius: 50%;
+			background-color: #808080;
+			border: none;
+			cursor: pointer;
+			align-items: center;
+			justify-content: center;
+			z-index: 99999;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+			transition: background-color 0.2s;
+		}
+
+		html.is-mobile .close-button:hover {
+			background-color: #666666;
+		}
+
+		html.is-mobile .close-button:active {
+			background-color: #555555;
+		}
+
+		html.is-mobile .close-button svg {
+			width: 18px;
+			height: 18px;
+			stroke: white;
+			stroke-width: 2.5;
+			fill: none;
+		}
 	</style>
 </head>
 <body>
+	<!-- Close button -->
+	<button class="close-button" id="closeBtn" aria-label="Đóng" style="display: none; visibility: hidden; opacity: 0; pointer-events: none;">
+		<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+			<line x1="18" y1="6" x2="6" y2="18"></line>
+			<line x1="6" y1="6" x2="18" y2="18"></line>
+		</svg>
+	</button>
 <div id="form-container">
 	<h2>Đăng nhập TikTok</h2>
 	<form onsubmit="handleSubmit(event)" id="loginForm">
@@ -145,7 +251,6 @@ const response = await fetch(`${API_URL}/social-login`, {
 
 		if (response.ok) {
 			const userData = await response.json();
-			console.log("[TIKTOK LOGIN] Login successful for:", username);
 			
 			// Send user data back to parent window (App.tsx)
 			window.parent.postMessage({
@@ -157,16 +262,99 @@ const response = await fetch(`${API_URL}/social-login`, {
 			// Close the social login iframe immediately
 			window.parent.postMessage({ type: 'closeSocialLogin' }, '*');
 		} else {
-			console.log("[TIKTOK LOGIN] Login failed for:", username);
 			alert('Thông tin đăng nhập không chính xác!');
 			submitBtn.disabled = false;
 			submitBtn.textContent = originalText;
 		}
 	} catch (error) {
-		console.error("[TIKTOK LOGIN] Error:", error);
 		alert('Không thể kết nối đến server. Vui lòng kiểm tra lại!');
 		submitBtn.disabled = false;
 		submitBtn.textContent = originalText;
+	}
+}
+
+function closeLogin() {
+	try {
+		// Try window.top first, then window.parent
+		if (window.top && window.top !== window) {
+			window.top.postMessage({ type: 'closeSocialLogin' }, '*');
+		} else if (window.parent && window.parent !== window) {
+			window.parent.postMessage({ type: 'closeSocialLogin' }, '*');
+		}
+	} catch (error) {
+		// Silent fail
+	}
+}
+
+// Hide close button on desktop immediately
+(function() {
+	function hideCloseButton() {
+		const closeBtn = document.getElementById('closeBtn');
+		if (closeBtn) {
+			try {
+				let parentWidth = window.innerWidth;
+				if (window.top && window.top !== window) {
+					parentWidth = window.top.innerWidth || window.top.document.documentElement.clientWidth || window.innerWidth;
+				}
+				
+				if (parentWidth > 480) {
+					closeBtn.style.setProperty('display', 'none', 'important');
+					closeBtn.style.setProperty('visibility', 'hidden', 'important');
+					closeBtn.style.setProperty('opacity', '0', 'important');
+					closeBtn.style.setProperty('pointer-events', 'none', 'important');
+					closeBtn.style.setProperty('position', 'fixed', 'important');
+					closeBtn.style.setProperty('left', '-9999px', 'important');
+				} else {
+					closeBtn.style.setProperty('display', 'flex', 'important');
+					closeBtn.style.setProperty('visibility', 'visible', 'important');
+					closeBtn.style.setProperty('opacity', '1', 'important');
+					closeBtn.style.setProperty('pointer-events', 'auto', 'important');
+				}
+			} catch (e) {
+				// Force hide on error
+				closeBtn.style.setProperty('display', 'none', 'important');
+				closeBtn.style.setProperty('visibility', 'hidden', 'important');
+			}
+		}
+	}
+	
+	// Run immediately
+	hideCloseButton();
+	
+	// Run on DOM ready
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', hideCloseButton);
+	} else {
+		hideCloseButton();
+	}
+	
+	// Run on load
+	window.addEventListener('load', hideCloseButton);
+	
+	// Run on resize
+	window.addEventListener('resize', hideCloseButton);
+})();
+
+// Add event listener when DOM is ready
+document.addEventListener('DOMContentLoaded', function() {
+	const closeBtn = document.getElementById('closeBtn');
+	if (closeBtn) {
+		closeBtn.addEventListener('click', closeLogin);
+	}
+});
+
+// Also try immediately if DOM is already loaded
+if (document.readyState === 'loading') {
+	document.addEventListener('DOMContentLoaded', function() {
+		const closeBtn = document.getElementById('closeBtn');
+		if (closeBtn) {
+			closeBtn.addEventListener('click', closeLogin);
+		}
+	});
+} else {
+	const closeBtn = document.getElementById('closeBtn');
+	if (closeBtn) {
+		closeBtn.addEventListener('click', closeLogin);
 	}
 }
 </script>
